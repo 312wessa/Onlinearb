@@ -1,0 +1,246 @@
+ · CSS
+Copy
+
+/* ───── RESET ───── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+:root {
+  --navy:  #1a2755;
+  --royal: #2d4bb4;
+  --soft:  #e8ecf8;
+  --white: #ffffff;
+  --gray:  #8892a4;
+}
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #ffffff;
+  color: var(--navy);
+  overflow-x: hidden;
+}
+ 
+/* ───── LOGO BOX ───── */
+.logo-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 16px 0;
+}
+ 
+.logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+ 
+/* ───── HERO ───── */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px 60px;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(45,75,180,0.10) 0%, transparent 70%),
+    linear-gradient(180deg, #f5f7ff 0%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+}
+ 
+/* Dekorativ doiralar */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(45,75,180,0.06);
+  top: -80px; right: -60px;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(45,75,180,0.05);
+  bottom: -50px; left: -50px;
+  pointer-events: none;
+}
+ 
+/* ───── BADGE ───── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid rgba(45,75,180,0.25);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--royal);
+  background: rgba(232,236,248,0.7);
+  margin-bottom: 24px;
+  animation: fadeDown 0.6s ease both;
+}
+ 
+/* ───── HERO TITLE ───── */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 8vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--navy);
+  margin-bottom: 18px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+ 
+.hero-title em {
+  font-style: italic;
+  color: var(--royal);
+}
+ 
+/* ───── HERO SUBTITLE ───── */
+.hero-sub {
+  font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+  color: var(--gray);
+  line-height: 1.65;
+  max-width: 360px;
+  margin-bottom: 36px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+ 
+/* ───── BUTTON ───── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--royal);
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 8px 28px rgba(45,75,180,0.30);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  animation: fadeUp 0.7s 0.3s ease both;
+  /* Telefonda bosganda katta ko'rinadi */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+ 
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 14px rgba(45,75,180,0.25);
+}
+ 
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(45,75,180,0.32);
+  }
+}
+ 
+/* ───── HERO ACTIONS ───── */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+ 
+/* ───── SCROLL BUTTON ───── */
+.scroll-hint {
+  display: flex;
+  justify-content: center;
+}
+ 
+.scroll-btn {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(26,39,85,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--navy);
+  animation: bounce 2s 1s infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+ 
+.scroll-btn svg {
+  width: 22px; height: 22px;
+}
+ 
+/* ───── ANIMATIONS ───── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(7px); }
+}
+ 
+/* ───── MOBILE (360px – 480px) ───── */
+@media (max-width: 480px) {
+  .logo { height: 40px; }
+  .logo-box { padding: 16px 16px 0; }
+ 
+  .hero {
+    padding: 40px 16px 52px;
+    min-height: 100svh;
+  }
+ 
+  .badge {
+    font-size: 0.68rem;
+    padding: 7px 14px;
+    margin-bottom: 20px;
+  }
+ 
+  .hero-title {
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+    margin-bottom: 14px;
+  }
+ 
+  .hero-sub {
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+  }
+ 
+  .btn-primary {
+    padding: 15px 28px;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+ 
+  .scroll-btn {
+    width: 42px; height: 42px;
+  }
+}
+ 
+/* ───── KICHIK TELEFON (360px dan kichik) ───── */
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.7rem; }
+  .hero-sub   { font-size: 0.84rem; }
+  .btn-primary { font-size: 0.88rem; padding: 14px 22px; }
+}
